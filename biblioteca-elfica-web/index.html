@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de controle de empréstimos de livros feito com HTML, CSS e JavaScript puro.">
+  <title>Biblioteca Élfica | Sistema de empréstimos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">📚</span>
+      <div>
+        <strong>Biblioteca Élfica</strong>
+        <small>Acervo comunitário</small>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="user-chip" class="user-chip hidden"></span>
+      <button id="btn-trocar" class="btn btn-ghost hidden" type="button">Trocar usuário</button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- ===================== TELA DE ACESSO ===================== -->
+    <section id="auth-screen" class="screen">
+
+      <div class="auth-hero">
+        <span class="eyebrow">📖 Sistema de empréstimos</span>
+        <h1>Biblioteca <span>Élfica</span></h1>
+        <p>Cadastre-se, entre e encontre sua próxima leitura. O acervo inteiro em um só lugar, com empréstimos e devoluções organizados.</p>
+        <div id="hero-stats" class="hero-stats"></div>
+        <ul class="feature-list">
+          <li>✅ Cadastro de leitores e login</li>
+          <li>✅ Empréstimo e devolução guidados</li>
+          <li>✅ Busca, filtros e estatísticas</li>
+        </ul>
+      </div>
+
+      <div class="auth-cards">
+        <form id="form-login" class="card form-card" autocomplete="off">
+          <span class="card-icon">🔑</span>
+          <h2>Entrar</h2>
+          <p class="card-subtitle">Acesse sua conta para emprestar livros.</p>
+
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" placeholder="voce@exemplo.com" required>
+
+          <label for="login-senha">Senha</label>
+          <input id="login-senha" type="password" placeholder="Sua senha" required>
+
+          <button class="btn btn-primary full" type="submit">Fazer login</button>
+        </form>
+
+        <form id="form-cadastro" class="card form-card" autocomplete="off">
+          <span class="card-icon">✨</span>
+          <h2>Criar conta</h2>
+          <p class="card-subtitle">Novo por aqui? É só preencher os dados.</p>
+
+          <label for="cad-nome">Nome</label>
+          <input id="cad-nome" type="text" placeholder="Seu nome" required>
+
+          <div class="form-row">
+            <div>
+              <label for="cad-idade">Idade</label>
+              <input id="cad-idade" type="number" min="1" placeholder="18" required>
+            </div>
+            <div>
+              <label for="cad-email">E-mail</label>
+              <input id="cad-email" type="email" placeholder="voce@exemplo.com" required>
+            </div>
+          </div>
+
+          <label for="cad-senha">Senha</label>
+          <input id="cad-senha" type="password" placeholder="Crie uma senha" required>
+
+          <label for="cad-confirmar">Confirmar senha</label>
+          <input id="cad-confirmar" type="password" placeholder="Repita a senha" required>
+
+          <button class="btn btn-secondary full" type="submit">Cadastrar usuário</button>
+        </form>
+      </div>
+
+      <section class="card members-card">
+        <div class="section-heading">
+          <h2>Membros da biblioteca</h2>
+          <span id="contador-membros" class="pill"></span>
+        </div>
+        <div id="lista-usuarios-auth" class="member-list"></div>
+      </section>
+
+      <p class="page-footer">Feito com HTML, CSS e JavaScript puro · Dados salvos no seu navegador</p>
+    </section>
+
+    <!-- ===================== TELA PRINCIPAL ===================== -->
+    <section id="app-screen" class="screen app-layout hidden">
+
+      <aside class="sidebar">
+        <p class="sidebar-label">NAVEGAÇÃO</p>
+        <nav id="menu-principal">
+          <button class="nav-item active" data-view="acervo" type="button"><span>📚</span> Acervo</button>
+          <button class="nav-item" data-view="disponiveis" type="button"><span>✅</span> Disponíveis</button>
+          <button class="nav-item" data-view="emprestimos" type="button"><span>📦</span> Meus empréstimos</button>
+          <button class="nav-item" data-view="buscar" type="button"><span>🔎</span> Buscar livro</button>
+          <button class="nav-item" data-view="estatisticas" type="button"><span>📊</span> Estatísticas</button>
+          <button class="nav-item" data-view="usuarios" type="button"><span>👥</span> Usuários</button>
+          <button class="nav-item" data-view="cadastrar" type="button"><span>➕</span> Cadastrar livro</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="btn-encerrar" class="btn btn-ghost full" type="button">Encerrar programa</button>
+          <button id="btn-resetar" class="btn btn-danger-ghost full" type="button">Resetar dados</button>
+        </div>
+      </aside>
+
+      <div class="content">
+        <div id="resumo" class="resumo-grid"></div>
+        <div id="conteudo"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog id="dialog-reset" class="dialog">
+    <h2>Resetar dados?</h2>
+    <p>Isso apaga usuários, empréstimos e históricos, voltando ao acervo original. Não dá para desfazer.</p>
+    <div class="dialog-actions">
+      <button id="dialog-cancelar" class="btn btn-ghost" type="button">Cancelar</button>
+      <button id="dialog-confirmar" class="btn btn-danger" type="button">Sim, resetar</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
